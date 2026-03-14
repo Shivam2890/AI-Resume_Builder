@@ -1,6 +1,8 @@
 import React from 'react'
+import { useNavigate } from 'react-router'
 
 const LandingPage = () => {
+  const navigate = useNavigate()
   return (
     <>
         <h1>Build a Resume</h1>
@@ -9,7 +11,7 @@ const LandingPage = () => {
         <p>Premium Design, AI-powered insights, and ATS-optimized</p>
         <p>layouts to help you land your dream job faster</p>
 
-        <button>Start Building -&gt;</button>
+        <button onClick={()=> navigate("/home")}>Start Building -&gt;</button>
     </>
   )
 }
