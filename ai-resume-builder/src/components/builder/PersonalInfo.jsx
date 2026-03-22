@@ -1,21 +1,26 @@
 import React, { useContext } from "react";
-import "./css/PersonalInfo.css";
-import { PersonalContext } from "./context/PersonalContext";
+import "./css/form.css";
+import { ResumeContext } from "../../../context/ResumeContext";
 
 const handleSubmit = (e) => {
   e.preventDefault();
   console.log("sumbitted");
 };
 const PersonalInfo = () => {
-  const { user, setUser } = useContext(PersonalContext);
+  const { resume, setResume } = useContext(ResumeContext);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    setUser((prev) => ({ ...prev, [name]: value }));
+    setResume((prev) => ({
+      ...prev,
+      personal: {
+        ...prev.personal, [name]: value
+      }
+    }));
   };
 
-  console.log(user);
+  // console.log(resume.personal);
   return (
     <>
       <form className="container" onSubmit={handleSubmit}>
@@ -30,10 +35,15 @@ const PersonalInfo = () => {
             <input
               type="text"
               placeholder="Enter Your Name"
-              value={user.name} //kya change krna or input mein kya value
+              value={resume.personal.name} //kya change krna or input mein kya value
               // show ho rhi hai woh bhi batata hai yeh
               onChange={(e) =>
-                setUser((prev) => ({ ...prev, name: e.target.value }))
+                setResume((prev) => ({
+                  ...prev, personal: {
+                    ...prev.personal,
+                    name: e.target.value
+                  }
+                }))
               }
             />
           </div>
@@ -44,7 +54,7 @@ const PersonalInfo = () => {
               type="text"
               placeholder="Enter your email"
               name="email"
-              value={user.email}
+              value={resume.personal.email}
               onChange={handleChange}
             />
           </div>
@@ -57,7 +67,7 @@ const PersonalInfo = () => {
               type="text"
               placeholder="Enter your phone no."
               name="phone"
-              value={user.phone}
+              value={resume.personal.phone}
               onChange={handleChange}
             />
           </div>
@@ -68,7 +78,7 @@ const PersonalInfo = () => {
               type="text"
               placeholder="Enter you location"
               name="location"
-              value={user.location}
+              value={resume.personal.location}
               onChange={handleChange}
             />
           </div>
@@ -81,31 +91,31 @@ const PersonalInfo = () => {
               type="text"
               placeholder="github link"
               name="github"
-              value={user.github}
+              value={resume.personal.github}
               onChange={handleChange}
             />
           </div>
 
           <div className="form-group">
             <label>LINKEDIN</label>
-            <input 
-            type="text" 
-            placeholder="Enter your linkedin"
-            name="linkedin"
-            value={user.linkedin}
-            onChange={handleChange}
+            <input
+              type="text"
+              placeholder="Enter your linkedin"
+              name="linkedin"
+              value={resume.personal.linkedin}
+              onChange={handleChange}
             />
           </div>
         </div>
 
         <div className="form-group summary">
           <label>PROFESSIONAL SUMMARY</label>
-          <textarea 
-          rows="4" 
-          placeholder="Enter your Professional summary" 
-          name="summary"
-          value={user.summary}
-          onChange={handleChange}
+          <textarea
+            rows="4"
+            placeholder="Enter your Professional summary"
+            name="summary"
+            value={resume.personal.summary}
+            onChange={handleChange}
           />
         </div>
 
